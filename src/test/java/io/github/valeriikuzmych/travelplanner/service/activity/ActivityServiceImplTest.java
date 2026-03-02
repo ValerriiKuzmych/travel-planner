@@ -4,8 +4,10 @@ import io.github.valeriikuzmych.travelplanner.dto.activity.ActivityForm;
 import io.github.valeriikuzmych.travelplanner.entity.Activity;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
 import io.github.valeriikuzmych.travelplanner.exception.ResourceNotFoundException;
+import io.github.valeriikuzmych.travelplanner.mapper.ActivityMapper;
 import io.github.valeriikuzmych.travelplanner.repository.ActivityRepository;
 import io.github.valeriikuzmych.travelplanner.repository.TripRepository;
+import io.github.valeriikuzmych.travelplanner.service.validator.DateTimeValidator;
 import io.github.valeriikuzmych.travelplanner.service.validator.OwnershipValidator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -34,12 +36,26 @@ class ActivityServiceImplTest {
     @Mock
     private OwnershipValidator ownershipValidator;
 
-    @InjectMocks
+    @Mock
+    private ActivityMapper activityMapper;
+
+
     private ActivityServiceImpl service;
 
     private Trip trip;
     private Activity activity;
     private ActivityForm validForm;
+
+    @BeforeEach
+    void setUp() {
+        service = new ActivityServiceImpl(
+                activityRepository,
+                tripRepository,
+                ownershipValidator,
+                activityMapper,
+                new DateTimeValidator()
+        );
+    }
 
     @BeforeEach
     void init() {
@@ -66,30 +82,45 @@ class ActivityServiceImplTest {
         validForm.setEndTime(LocalTime.of(19, 0));
     }
 
+
     @Test
     void createActivity_success() {
 
-
+        
         when(tripRepository.findById(1L))
                 .thenReturn(Optional.of(trip));
-
 
         doNothing().when(ownershipValidator)
                 .assertUserOwnTrip(trip, "user@mail.com");
 
+        Activity mappedActivity = new Activity();
+        mappedActivity.setName(validForm.getName());
+        mappedActivity.setNote(validForm.getNote());
+        mappedActivity.setDate(validForm.getDate());
+        mappedActivity.setStartTime(validForm.getStartTime());
+        mappedActivity.setEndTime(validForm.getEndTime());
+        mappedActivity.setTrip(trip);
 
-        when(activityRepository.save(any(Activity.class)))
-                .thenAnswer(a -> {
-                    Activity saved = a.getArgument(0);
+        when(activityMapper.fromFormToEntity(validForm, trip))
+                .thenReturn(mappedActivity);
+
+        when(activityRepository.save(mappedActivity))
+                .thenAnswer(invocation -> {
+                    Activity saved = invocation.getArgument(0);
                     saved.setId(100L);
                     return saved;
                 });
 
+
         Activity result = service.createActivity(validForm, "user@mail.com");
+
 
         assertNotNull(result);
         assertEquals(100L, result.getId());
         assertEquals("Sauna", result.getName());
+
+        verify(activityMapper).fromFormToEntity(validForm, trip);
+        verify(activityRepository).save(mappedActivity);
     }
 
     @Test

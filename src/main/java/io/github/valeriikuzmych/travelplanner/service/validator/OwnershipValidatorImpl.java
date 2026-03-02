@@ -3,9 +3,10 @@ package io.github.valeriikuzmych.travelplanner.service.validator;
 import io.github.valeriikuzmych.travelplanner.entity.Activity;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
 import org.springframework.security.access.AccessDeniedException;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 
-@Service
+
+@Component
 public class OwnershipValidatorImpl implements OwnershipValidator {
 
 

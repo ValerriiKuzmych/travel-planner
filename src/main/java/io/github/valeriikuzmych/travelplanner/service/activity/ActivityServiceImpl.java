@@ -4,8 +4,10 @@ import io.github.valeriikuzmych.travelplanner.dto.activity.ActivityForm;
 import io.github.valeriikuzmych.travelplanner.entity.Activity;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
 import io.github.valeriikuzmych.travelplanner.exception.ResourceNotFoundException;
+import io.github.valeriikuzmych.travelplanner.mapper.ActivityMapper;
 import io.github.valeriikuzmych.travelplanner.repository.ActivityRepository;
 import io.github.valeriikuzmych.travelplanner.repository.TripRepository;
+import io.github.valeriikuzmych.travelplanner.service.validator.DateTimeValidator;
 import io.github.valeriikuzmych.travelplanner.service.validator.OwnershipValidator;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,12 +25,20 @@ public class ActivityServiceImpl implements ActivityService {
     private final ActivityRepository activityRepository;
     private final TripRepository tripRepository;
     private final OwnershipValidator ownershipValidator;
+    private final ActivityMapper activityMapper;
+    private final DateTimeValidator dateTimeValidator;
 
-    public ActivityServiceImpl(ActivityRepository activityRepository, TripRepository tripRepository, OwnershipValidator ownershipValidator) {
+    public ActivityServiceImpl(ActivityRepository activityRepository,
+                               TripRepository tripRepository,
+                               OwnershipValidator ownershipValidator,
+                               ActivityMapper activityMapper,
+                               DateTimeValidator dateTimeValidator) {
+
         this.activityRepository = activityRepository;
         this.tripRepository = tripRepository;
         this.ownershipValidator = ownershipValidator;
-
+        this.activityMapper = activityMapper;
+        this.dateTimeValidator = dateTimeValidator;
     }
 
 
@@ -41,7 +51,9 @@ public class ActivityServiceImpl implements ActivityService {
 
         ownershipValidator.assertUserOwnTrip(trip, email);
 
-        Activity activity = convertActivityFormToActivity(form, trip);
+        dateTimeValidator.validateDates(form.getDate(), form.getStartTime(), form.getEndTime(), trip);
+
+        Activity activity = activityMapper.fromFormToEntity(form, trip);
 
         activityRepository.save(activity);
 
@@ -67,10 +79,8 @@ public class ActivityServiceImpl implements ActivityService {
 
         Activity existing = getActivityForUser(id, email);
 
-        validateDates(form.getDate(),
-                form.getStartTime(),
-                form.getEndTime(),
-                existing.getTrip());
+        dateTimeValidator.validateDates(form.getDate(), form.getStartTime(),
+                form.getEndTime(), existing.getTrip());
 
         existing.setName(form.getName());
         existing.setNote(form.getNote());
@@ -103,37 +113,5 @@ public class ActivityServiceImpl implements ActivityService {
 
         activityRepository.delete(activity);
     }
-
-    private void validateDates(LocalDate date, LocalTime start, LocalTime end, Trip trip) {
-
-        if (date == null || start == null || end == null) {
-            throw new IllegalArgumentException("Date and time must not be empty");
-        }
-
-        if (date.isBefore(trip.getStartDate()) || date.isAfter(trip.getEndDate())) {
-            throw new IllegalArgumentException("Activity date must be within trip dates");
-        }
-
-        if (start.isAfter(end)) {
-            throw new IllegalArgumentException("Start time cannot be after end time");
-        }
-    }
-
-    private Activity convertActivityFormToActivity(ActivityForm form, Trip trip) {
-
-        validateDates(form.getDate(), form.getStartTime(), form.getEndTime(), trip);
-
-        Activity activity = new Activity();
-
-        activity.setTrip(trip);
-        activity.setName(form.getName());
-        activity.setNote(form.getNote());
-        activity.setDate(form.getDate());
-        activity.setStartTime(form.getStartTime());
-        activity.setEndTime(form.getEndTime());
-
-        return activity;
-    }
 }
-
 

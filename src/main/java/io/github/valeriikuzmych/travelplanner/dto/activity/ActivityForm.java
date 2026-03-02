@@ -25,21 +25,6 @@ public class ActivityForm {
     public ActivityForm() {
     }
 
-    public static ActivityForm fromEntity(Activity a) {
-
-        ActivityForm f = new ActivityForm();
-        f.setId(a.getId());
-        f.setTripId(a.getTrip().getId());
-        f.setName(a.getName());
-        f.setNote(a.getNote());
-        f.setDate(a.getDate());
-        f.setStartTime(a.getStartTime());
-        f.setEndTime(a.getEndTime());
-
-        return f;
-
-    }
-
     public Long getId() {
         return id;
     }

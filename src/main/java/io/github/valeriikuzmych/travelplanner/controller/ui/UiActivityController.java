@@ -3,6 +3,7 @@ package io.github.valeriikuzmych.travelplanner.controller.ui;
 import io.github.valeriikuzmych.travelplanner.dto.activity.ActivityForm;
 import io.github.valeriikuzmych.travelplanner.entity.Activity;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
+import io.github.valeriikuzmych.travelplanner.mapper.ActivityMapper;
 import io.github.valeriikuzmych.travelplanner.service.activity.ActivityService;
 import io.github.valeriikuzmych.travelplanner.service.trip.TripService;
 import org.springframework.stereotype.Controller;
@@ -18,12 +19,14 @@ public class UiActivityController {
 
     private final ActivityService activityService;
     private final TripService tripService;
+    private final ActivityMapper activityMapper;
 
     public UiActivityController(ActivityService activityService,
-                                TripService tripService) {
+                                TripService tripService, ActivityMapper activityMapper) {
 
         this.activityService = activityService;
         this.tripService = tripService;
+        this.activityMapper = activityMapper;
     }
 
 
@@ -89,7 +92,7 @@ public class UiActivityController {
         Activity activity = activityService.getActivityForUser(id, principal.getName());
 
 
-        model.addAttribute("form", ActivityForm.fromEntity(activity));
+        model.addAttribute("form", activityMapper.fromEntityToForm(activity));
 
         return "edit_activity";
 
