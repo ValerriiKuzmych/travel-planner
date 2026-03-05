@@ -36,7 +36,7 @@ public class TripResponse {
 
     }
 
-    private static ActivityDTO mapActivity(Activity activity) {
+    public static ActivityDTO mapActivity(Activity activity) {
 
         ActivityDTO dto = new ActivityDTO();
         dto.setId(activity.getId());

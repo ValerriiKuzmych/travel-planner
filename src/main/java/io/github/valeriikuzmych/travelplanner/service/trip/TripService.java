@@ -23,8 +23,6 @@ public interface TripService {
 
     TripDetailsResponse getTripDetails(Long id, String email);
 
-    TripPlanDTO getTripPlan(Long id, String email);
-
     void deleteTrip(Long id, String email);
 
 }

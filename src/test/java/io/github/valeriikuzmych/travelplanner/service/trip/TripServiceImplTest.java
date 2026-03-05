@@ -5,13 +5,16 @@ import io.github.valeriikuzmych.travelplanner.dto.trip.TripForm;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
 import io.github.valeriikuzmych.travelplanner.entity.User;
 import io.github.valeriikuzmych.travelplanner.exception.ResourceNotFoundException;
+import io.github.valeriikuzmych.travelplanner.mapper.ActivityMapper;
+import io.github.valeriikuzmych.travelplanner.mapper.TripMapper;
 import io.github.valeriikuzmych.travelplanner.repository.TripRepository;
 import io.github.valeriikuzmych.travelplanner.repository.UserRepository;
 import io.github.valeriikuzmych.travelplanner.service.validator.OwnershipValidator;
+import io.github.valeriikuzmych.travelplanner.service.validator.TripFormValidator;
+import io.github.valeriikuzmych.travelplanner.service.validator.TripFormValidatorImpl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.security.access.AccessDeniedException;
@@ -35,11 +38,32 @@ public class TripServiceImplTest {
     @Mock
     private TripRepository tripRepository;
 
-    @InjectMocks
+
     private TripServiceImpl tripServiceImpl;
 
-
     private Trip trip;
+
+    private TripMapper tripMapper;
+
+    private ActivityMapper activityMapper = new ActivityMapper();
+
+    private TripFormValidator tripFormValidator = new TripFormValidatorImpl();
+
+
+    @BeforeEach
+    void setup() {
+        tripMapper = new TripMapper(activityMapper);
+
+        tripServiceImpl = new TripServiceImpl(
+                tripRepository,
+                ownershipValidator,
+                userRepository,
+                tripMapper,
+                tripFormValidator
+
+
+        );
+    }
 
     @BeforeEach
     void init() {

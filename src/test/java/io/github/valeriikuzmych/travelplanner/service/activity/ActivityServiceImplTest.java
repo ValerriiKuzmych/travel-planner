@@ -8,11 +8,11 @@ import io.github.valeriikuzmych.travelplanner.mapper.ActivityMapper;
 import io.github.valeriikuzmych.travelplanner.repository.ActivityRepository;
 import io.github.valeriikuzmych.travelplanner.repository.TripRepository;
 import io.github.valeriikuzmych.travelplanner.service.validator.DateTimeValidator;
+import io.github.valeriikuzmych.travelplanner.service.validator.DateTimeValidatorImpl;
 import io.github.valeriikuzmych.travelplanner.service.validator.OwnershipValidator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -45,6 +45,7 @@ class ActivityServiceImplTest {
     private Trip trip;
     private Activity activity;
     private ActivityForm validForm;
+    private DateTimeValidator dateTimeValidator = new DateTimeValidatorImpl();
 
     @BeforeEach
     void setUp() {
@@ -53,7 +54,7 @@ class ActivityServiceImplTest {
                 tripRepository,
                 ownershipValidator,
                 activityMapper,
-                new DateTimeValidator()
+                dateTimeValidator
         );
     }
 
@@ -86,7 +87,7 @@ class ActivityServiceImplTest {
     @Test
     void createActivity_success() {
 
-        
+
         when(tripRepository.findById(1L))
                 .thenReturn(Optional.of(trip));
 

@@ -1,5 +1,6 @@
 package io.github.valeriikuzmych.travelplanner.mapper;
 
+import io.github.valeriikuzmych.travelplanner.dto.activity.ActivityDTO;
 import io.github.valeriikuzmych.travelplanner.dto.activity.ActivityForm;
 import io.github.valeriikuzmych.travelplanner.entity.Activity;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
@@ -35,5 +36,18 @@ public class ActivityMapper {
         activity.setEndTime(form.getEndTime());
 
         return activity;
+    }
+
+    public ActivityDTO fromActivityToActivityDTO(Activity activity) {
+
+        ActivityDTO dto = new ActivityDTO();
+        dto.setId(activity.getId());
+        dto.setName(activity.getName());
+        dto.setNote(activity.getNote());
+        dto.setDate(activity.getDate());
+        dto.setStartTime(activity.getStartTime());
+        dto.setEndTime(activity.getEndTime());
+
+        return dto;
     }
 }

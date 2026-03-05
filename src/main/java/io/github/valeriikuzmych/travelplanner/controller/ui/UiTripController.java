@@ -5,6 +5,7 @@ import io.github.valeriikuzmych.travelplanner.dto.trip.TripResponse;
 import io.github.valeriikuzmych.travelplanner.dto.trip.TripDetailsResponse;
 import io.github.valeriikuzmych.travelplanner.dto.trip.TripForm;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
+import io.github.valeriikuzmych.travelplanner.mapper.TripMapper;
 import io.github.valeriikuzmych.travelplanner.service.validator.OwnershipValidator;
 import io.github.valeriikuzmych.travelplanner.service.trip.TripService;
 import org.springframework.stereotype.Controller;
@@ -19,13 +20,14 @@ import java.util.List;
 public class UiTripController {
 
     private final TripService tripService;
-    private final OwnershipValidator ownershipValidator;
+    private final TripMapper tripMapper;
 
     public UiTripController(TripService tripService,
-                            OwnershipValidator ownershipValidator) {
+                            TripMapper tripMapper) {
 
         this.tripService = tripService;
-        this.ownershipValidator = ownershipValidator;
+        this.tripMapper = tripMapper;
+
     }
 
     @GetMapping
@@ -74,7 +76,7 @@ public class UiTripController {
 
         Trip trip = tripService.getTrip(id, email);
 
-        TripForm form = TripForm.fromEntity(trip);
+        TripForm form = tripMapper.fromEntityToTripForm(trip);
 
         model.addAttribute("form", form);
 
@@ -95,7 +97,7 @@ public class UiTripController {
 
             model.addAttribute("form", form);
             model.addAttribute("error", ex.getMessage());
-            
+
             return "edit_trip";
         }
     }

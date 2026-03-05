@@ -15,18 +15,6 @@ public class TripForm {
 
     private LocalDate endDate;
 
-    public static TripForm fromEntity(Trip t) {
-
-        TripForm f = new TripForm();
-
-        f.setId(t.getId());
-        f.setCity(t.getCity());
-        f.setStartDate(t.getStartDate());
-        f.setEndDate(t.getEndDate());
-
-        return f;
-    }
-
     public Long getId() {
         return id;
     }
