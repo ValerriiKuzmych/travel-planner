@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      xmlns:temporal="http://www.thymeleaf.org/extras/java8time"
       th:replace="~{layout :: layout(~{::content})}">
 
 <div th:fragment="content">
@@ -95,7 +94,7 @@
                                 <strong th:text="${a.startTime}"></strong>
                                 —
                                 <span th:text="${a.name}"></span>
-                                
+
                                 <div class="text-muted small"
                                      th:if="${a.note}"
                                      th:text="${a.note}">
