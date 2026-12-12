@@ -1,0 +1,9 @@
+target/
+${project.build.directory}/
+.git/
+.idea/
+.env
+docs/
+*.md
+curl
+main
