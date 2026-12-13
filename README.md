@@ -141,7 +141,37 @@ application.properties
 spring.datasource.url=jdbc:postgresql://localhost:5433/travel_planner  
 server.port=8081
 
-Running the Application
+Running with Docker
+-
+
+The easiest way to run the project. Requires only [Docker Desktop](https://www.docker.com/products/docker-desktop/), no
+local Java or PostgreSQL needed.
+
+1. Create a `.env` file in the project root:
+
+   ```
+   DB_USER=postgres
+   DB_PASSWORD=postgres
+   OPENWEATHER_API_KEY=your_api_key
+   ```
+
+2. Build and start the application with PostgreSQL:
+
+   ```
+   docker compose up --build
+   ```
+
+3. Open http://localhost:8081
+
+Flyway creates the database schema automatically on first start.
+
+Useful commands:
+
+- `docker compose down` — stop the containers (data is kept)
+- `docker compose down -v` — stop and delete the database data
+- `docker compose up -d db` — start only the database (to run the app from the IDE)
+
+Running locally (without Docker)
 -
 
 Start PostgreSQL
@@ -276,7 +306,6 @@ resources
 Possible Improvements
 -
 Add method-level @PreAuthorize
-Add Docker support  
 Add Swagger / OpenAPI  
 Introduce MapStruct  
 Pagination for trip list  
