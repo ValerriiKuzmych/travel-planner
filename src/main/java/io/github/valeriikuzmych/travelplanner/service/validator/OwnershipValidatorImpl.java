@@ -13,7 +13,7 @@ public class OwnershipValidatorImpl implements OwnershipValidator {
     @Override
     public void assertUserOwnTrip(Trip trip, String userEmail) {
 
-        if (!trip.getUser().getEmail().equalsIgnoreCase(userEmail)) {
+        if (!trip.getUser().getEmail().equals(userEmail)) {
             throw new AccessDeniedException("You do not own this trip");
         }
     }
@@ -21,7 +21,7 @@ public class OwnershipValidatorImpl implements OwnershipValidator {
     @Override
     public void assertUserOwnActivity(Activity activity, String userEmail) {
 
-        if (!activity.getTrip().getUser().getEmail().equalsIgnoreCase(userEmail)) {
+        if (!activity.getTrip().getUser().getEmail().equals(userEmail)) {
             throw new AccessDeniedException("You do not own this activity");
         }
     }
