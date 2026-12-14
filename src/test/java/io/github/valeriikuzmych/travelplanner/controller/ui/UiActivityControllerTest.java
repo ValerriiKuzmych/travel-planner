@@ -15,7 +15,14 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
@@ -79,5 +86,22 @@ public class UiActivityControllerTest {
         mockMvc.perform(get("/trips/1/activities"))
                 .andExpect(status().isNotFound());
 
+    }
+
+    @Test
+    @WithMockUser(username = "user@mail.com")
+    void editActivity_blankName_returnsFormWithError() throws Exception {
+
+        mockMvc.perform(post("/trips/1/activities/5/edit").with(csrf())
+                        .param("tripId", "1")
+                        .param("name", " ")
+                        .param("date", "2026-10-11")
+                        .param("startTime", "10:00")
+                        .param("endTime", "11:00"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("edit_activity"))
+                .andExpect(model().attributeHasFieldErrors("form", "name"));
+
+        verify(activityService, never()).updateActivity(anyLong(), any(), anyString());
     }
 }

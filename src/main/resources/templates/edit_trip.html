@@ -30,7 +30,11 @@
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <label class="form-label">City</label>
-                        <input class="form-control" th:field="*{city}">
+                        <input class="form-control"
+                               th:field="*{city}"
+                               th:errorclass="is-invalid"
+                               maxlength="100">
+                        <div class="invalid-feedback" th:errors="*{city}"></div>
                     </div>
                 </div>
 
@@ -40,16 +44,20 @@
                         <label class="form-label">Start date</label>
                         <input type="date"
                                class="form-control"
+                               th:classappend="${#fields.hasErrors('startDate')} ? 'is-invalid'"
                                th:value="${#temporals.format(form.startDate, 'yyyy-MM-dd')}"
                                name="startDate"/>
+                        <div class="invalid-feedback" th:errors="*{startDate}"></div>
                     </div>
 
                     <div class="col-md-3">
                         <label class="form-label">End date</label>
                         <input type="date"
                                class="form-control"
+                               th:classappend="${#fields.hasErrors('endDate')} ? 'is-invalid'"
                                th:value="${#temporals.format(form.endDate, 'yyyy-MM-dd')}"
                                name="endDate"/>
+                        <div class="invalid-feedback" th:errors="*{endDate}"></div>
                     </div>
                 </div>
 

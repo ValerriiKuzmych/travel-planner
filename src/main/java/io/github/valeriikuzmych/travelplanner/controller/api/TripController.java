@@ -15,6 +15,9 @@ import java.security.Principal;
 import java.util.List;
 import java.util.Map;
 
+import jakarta.validation.Valid;
+
+
 @RestController
 @RequestMapping("/api/trips")
 public class TripController {
@@ -33,7 +36,7 @@ public class TripController {
     }
 
     @PostMapping
-    public ResponseEntity<?> createTrip(@RequestBody TripForm form,
+    public ResponseEntity<?> createTrip(@Valid @RequestBody TripForm form,
                                         Principal principal) {
 
         Trip created = tripService.createTrip(form, principal.getName());
@@ -71,7 +74,7 @@ public class TripController {
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateTrip(@PathVariable Long id, @RequestBody TripForm form,
+    public ResponseEntity<?> updateTrip(@PathVariable Long id, @Valid @RequestBody TripForm form,
                                         Principal principal) {
 
         Trip updated = tripService.updateTrip(id, form, principal.getName());

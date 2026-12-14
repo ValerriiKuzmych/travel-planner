@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
+
+
 @RestController
 @RequestMapping("/auth")
 public class AuthController {
@@ -45,7 +48,7 @@ public class AuthController {
 
 
     @PostMapping("/registration")
-    public ResponseEntity<?> registration(@RequestBody RegistrationRequest registrationRequest) {
+    public ResponseEntity<?> registration(@Valid @RequestBody RegistrationRequest registrationRequest) {
 
         userService.registerUser(registrationRequest);
 

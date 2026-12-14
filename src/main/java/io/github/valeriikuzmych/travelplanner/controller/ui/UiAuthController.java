@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
+
 @Controller
 public class UiAuthController {
 
@@ -37,18 +40,19 @@ public class UiAuthController {
     }
 
     @PostMapping("/register")
-    public String registerSubmit(@ModelAttribute("user") RegistrationRequest user,
+    public String registerSubmit(@Valid @ModelAttribute("user") RegistrationRequest user,
+                                 BindingResult bindingResult,
                                  Model model) {
+
+        if (bindingResult.hasErrors()) {
+            return "register";
+        }
 
         try {
             userService.registerUser(user);
-
             return "redirect:/login?registered";
-
         } catch (UserRegistrationException ex) {
-
             model.addAttribute("error", ex.getMessage());
-
             return "register";
         }
     }

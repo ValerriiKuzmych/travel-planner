@@ -9,6 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Objects;
 import java.util.Optional;
 
 @Service
@@ -46,7 +47,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public void registerUser(RegistrationRequest request) {
 
-        if (!request.getPassword().equals(request.getConfirmPassword())) {
+        if (!Objects.equals(request.getPassword(), request.getConfirmPassword())) {
             throw new UserRegistrationException("Passwords do not match");
         }
 

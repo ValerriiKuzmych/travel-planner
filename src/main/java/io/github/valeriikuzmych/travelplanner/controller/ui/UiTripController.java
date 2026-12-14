@@ -1,15 +1,16 @@
 package io.github.valeriikuzmych.travelplanner.controller.ui;
 
 
-import io.github.valeriikuzmych.travelplanner.dto.trip.TripResponse;
 import io.github.valeriikuzmych.travelplanner.dto.trip.TripDetailsResponse;
 import io.github.valeriikuzmych.travelplanner.dto.trip.TripForm;
+import io.github.valeriikuzmych.travelplanner.dto.trip.TripResponse;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
 import io.github.valeriikuzmych.travelplanner.mapper.TripMapper;
-import io.github.valeriikuzmych.travelplanner.service.validator.OwnershipValidator;
 import io.github.valeriikuzmych.travelplanner.service.trip.TripService;
 import org.springframework.stereotype.Controller;
+import jakarta.validation.Valid;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -50,19 +51,20 @@ public class UiTripController {
     }
 
     @PostMapping("/create")
-    public String createTrip(@ModelAttribute TripForm form, Model model,
+    public String createTrip(@Valid @ModelAttribute("trip") TripForm form,
+                             BindingResult bindingResult,
+                             Model model,
                              Principal principal) {
+
+        if (bindingResult.hasErrors()) {
+            return "create_trip";
+        }
 
         try {
             tripService.createTrip(form, principal.getName());
-
             return "redirect:/trips";
-
         } catch (IllegalArgumentException ex) {
-
-            model.addAttribute("trip", form);
             model.addAttribute("error", ex.getMessage());
-
             return "create_trip";
         }
     }
@@ -85,8 +87,15 @@ public class UiTripController {
 
     @PostMapping("/{id}/edit")
     public String updateTrip(@PathVariable Long id,
-                             @ModelAttribute TripForm form, Model model,
+                             @Valid @ModelAttribute("form") TripForm form,
+                             BindingResult bindingResult,
+                             Model model,
                              Principal principal) {
+
+        if (bindingResult.hasErrors()) {
+            return "edit_trip";
+        }
+
         try {
 
             tripService.updateTrip(id, form, principal.getName());

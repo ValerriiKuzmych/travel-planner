@@ -56,8 +56,8 @@ public class UiAuthControllerTest {
 
         mockMvc.perform(post("/register").with(csrf())
                         .param("email", "uitest@t.com")
-                        .param("password", "pass")
-                        .param("confirmPassword", "pass"))
+                        .param("password", "password123")
+                        .param("confirmPassword", "password123"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/login?registered"));
     }
@@ -69,10 +69,32 @@ public class UiAuthControllerTest {
 
         mockMvc.perform(post("/register").with(csrf())
                         .param("email", "uitest@t.com")
-                        .param("password", "pass")
-                        .param("confirmPassword", "pass"))
+                        .param("password", "password123")
+                        .param("confirmPassword", "password123"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("register"))
                 .andExpect(model().attributeExists("error"));
+    }
+
+    @Test
+    void registerUser_blankEmail_showsFieldError() throws Exception {
+
+        mockMvc.perform(post("/register").with(csrf())
+                        .param("email", "")
+                        .param("password", "password123")
+                        .param("confirmPassword", "password123"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("register"))
+                .andExpect(model().attributeHasFieldErrors("user", "email"));
+    }
+
+    @Test
+    void registerUser_missingPassword_noServerError() throws Exception {
+
+        mockMvc.perform(post("/register").with(csrf())
+                        .param("email", "nopass@t.com"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("register"))
+                .andExpect(model().attributeHasFieldErrors("user", "password"));
     }
 }
