@@ -4,6 +4,7 @@ import io.github.valeriikuzmych.travelplanner.dto.RegistrationRequest;
 import io.github.valeriikuzmych.travelplanner.entity.User;
 import io.github.valeriikuzmych.travelplanner.exception.UserRegistrationException;
 import io.github.valeriikuzmych.travelplanner.repository.UserRepository;
+import io.github.valeriikuzmych.travelplanner.util.EmailUtils;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,12 +29,14 @@ public class UserServiceImpl implements UserService {
     @Override
     public void registerUser(String email, String rawPassword) {
 
-        if (userRepository.existsByEmail(email)) {
+        String normalizedEmail = EmailUtils.normalize(email);
+
+        if (userRepository.existsByEmail(normalizedEmail)) {
             throw new UserRegistrationException("Email already in use");
         }
 
         User user = new User();
-        user.setEmail(email);
+        user.setEmail(normalizedEmail);
         user.setPassword(passwordEncoder.encode(rawPassword));
         user.setRole("USER");
 

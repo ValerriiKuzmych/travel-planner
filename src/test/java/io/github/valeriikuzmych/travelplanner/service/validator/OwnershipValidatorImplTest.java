@@ -28,8 +28,7 @@ class OwnershipValidatorImplTest {
         Trip trip = new Trip();
         trip.setUser(user);
 
-        assertDoesNotThrow(() ->
-                validator.assertUserOwnTrip(trip, "user@mail.com"));
+        assertDoesNotThrow(() -> validator.assertUserOwnTrip(trip, "user@mail.com"));
     }
 
     @Test
@@ -42,10 +41,7 @@ class OwnershipValidatorImplTest {
         trip.setUser(user);
 
 
-        AccessDeniedException ex = assertThrows(
-                AccessDeniedException.class,
-                () -> validator.assertUserOwnTrip(trip, "hacker@mail.com")
-        );
+        AccessDeniedException ex = assertThrows(AccessDeniedException.class, () -> validator.assertUserOwnTrip(trip, "hacker@mail.com"));
 
         assertEquals("You do not own this trip", ex.getMessage());
     }
@@ -64,12 +60,21 @@ class OwnershipValidatorImplTest {
         activity.setTrip(trip);
 
 
-        AccessDeniedException ex = assertThrows(
-                AccessDeniedException.class,
-                () -> validator.assertUserOwnActivity(activity, "other@mail.com")
-        );
+        AccessDeniedException ex = assertThrows(AccessDeniedException.class, () -> validator.assertUserOwnActivity(activity, "other@mail.com"));
 
         assertEquals("You do not own this activity", ex.getMessage());
+    }
+
+    @Test
+    void assertUserOwnTrip_differentCase_throwsAccessDenied() {
+
+        User owner = new User();
+        owner.setEmail("Anna@mail.com");
+
+        Trip trip = new Trip();
+        trip.setUser(owner);
+
+        assertThrows(AccessDeniedException.class, () -> validator.assertUserOwnTrip(trip, "anna@mail.com"));
     }
 
 }
