@@ -29,7 +29,10 @@
                     <div class="col-md-6">
                         <label class="form-label">City</label>
                         <input class="form-control"
-                               th:field="*{city}">
+                               th:field="*{city}"
+                               th:errorclass="is-invalid"
+                               maxlength="100">
+                        <div class="invalid-feedback" th:errors="*{city}"></div>
                     </div>
                 </div>
 
@@ -39,14 +42,18 @@
                         <label class="form-label small text-muted">Start date</label>
                         <input type="date"
                                class="form-control"
-                               th:field="*{startDate}">
+                               th:field="*{startDate}"
+                               th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{startDate}"></div>
                     </div>
 
                     <div class="col-md-3">
                         <label class="form-label small text-muted">End date</label>
                         <input type="date"
                                class="form-control"
-                               th:field="*{endDate}">
+                               th:field="*{endDate}"
+                               th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{endDate}"></div>
                     </div>
                 </div>
 

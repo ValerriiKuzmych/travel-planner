@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -143,5 +144,21 @@ class UiTripControllerTest {
                         .header("Accept", "text/html"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/login"));
+    }
+
+    @Test
+    void createTrip_cityTooLong_returnsFormWithError() throws Exception {
+
+        mockMvc.perform(post("/trips/create")
+                        .with(user("user@test.com"))
+                        .with(csrf())
+                        .param("city", "a".repeat(101))
+                        .param("startDate", "2025-01-01")
+                        .param("endDate", "2025-01-05"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("create_trip"))
+                .andExpect(model().attributeHasFieldErrors("trip", "city"));
+
+        verify(tripService, never()).createTrip(any(), any());
     }
 }

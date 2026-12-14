@@ -38,7 +38,9 @@
 
                         <input class="form-control"
                                th:field="*{name}"
+                               th:errorclass="is-invalid"
                                maxlength="50">
+                        <div class="invalid-feedback" th:errors="*{name}"></div>
                     </div>
                 </div>
 
@@ -52,10 +54,12 @@
 
                         <textarea class="form-control"
                                   th:field="*{note}"
+                                  th:errorclass="is-invalid"
                                   maxlength="120"
                                   rows="3"
                                   placeholder="Short note visible in cards and PDF">
         </textarea>
+                        <div class="invalid-feedback" th:errors="*{note}"></div>
                     </div>
                 </div>
 
@@ -65,8 +69,10 @@
                         <label class="form-label">Date</label>
                         <input type="date"
                                class="form-control"
+                               th:classappend="${#fields.hasErrors('date')} ? 'is-invalid'"
                                th:value="${#temporals.format(form.date, 'yyyy-MM-dd')}"
                                name="date"/>
+                        <div class="invalid-feedback" th:errors="*{date}"></div>
                     </div>
                 </div>
 
@@ -76,14 +82,18 @@
                         <label class="form-label">Start time</label>
                         <input type="time"
                                class="form-control"
-                               th:field="*{startTime}">
+                               th:field="*{startTime}"
+                               th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{startTime}"></div>
                     </div>
 
                     <div class="col-md-2">
                         <label class="form-label">End time</label>
                         <input type="time"
                                class="form-control"
-                               th:field="*{endTime}">
+                               th:field="*{endTime}"
+                               th:errorclass="is-invalid">
+                        <div class="invalid-feedback" th:errors="*{endTime}"></div>
                     </div>
                 </div>
 

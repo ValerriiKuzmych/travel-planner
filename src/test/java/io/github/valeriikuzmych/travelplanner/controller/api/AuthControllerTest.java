@@ -39,8 +39,8 @@ public class AuthControllerTest {
                         .content("""
                                 {
                                   "email": "t3@t.com",
-                                  "password": "pass",
-                                  "confirmPassword": "pass"
+                                  "password": "password123",
+                                  "confirmPassword": "password123"
                                 }
                                 """))
                 .andExpect(status().isCreated());
@@ -58,8 +58,8 @@ public class AuthControllerTest {
                         .content("""
                                 {
                                   "email": "dup@t.com",
-                                  "password": "pass",
-                                  "confirmPassword": "pass"
+                                  "password": "password123",
+                                  "confirmPassword": "password123"
                                 }
                                 """))
                 .andExpect(status().is4xxClientError());
@@ -112,4 +112,19 @@ public class AuthControllerTest {
                 .andExpect(status().isUnauthorized());
     }
 
+
+    @Test
+    void registerUser_invalidEmail_returns400() throws Exception {
+
+        mockMvc.perform(post("/auth/registration").with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "email": "not-an-email",
+                                  "password": "password123",
+                                  "confirmPassword": "password123"
+                                }
+                                """))
+                .andExpect(status().isBadRequest());
+    }
 }

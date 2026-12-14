@@ -8,6 +8,8 @@ import io.github.valeriikuzmych.travelplanner.service.activity.ActivityService;
 import io.github.valeriikuzmych.travelplanner.service.trip.TripService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import jakarta.validation.Valid;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -64,8 +66,14 @@ public class UiActivityController {
     }
 
     @PostMapping("/create")
-    public String createActivity(@ModelAttribute("form") ActivityForm form,
+    public String createActivity(@Valid @ModelAttribute("form") ActivityForm form,
+                                 BindingResult bindingResult,
                                  Model model, Principal principal) {
+
+        if (bindingResult.hasErrors()) {
+            return "create_activity";
+        }
+
 
         try {
 
@@ -100,8 +108,13 @@ public class UiActivityController {
 
     @PostMapping("/{id}/edit")
     public String editActivity(@PathVariable Long id,
-                               @ModelAttribute("form") ActivityForm form,
+                               @Valid @ModelAttribute("form") ActivityForm form,
+                               BindingResult bindingResult,
                                Model model, Principal principal) {
+
+        if (bindingResult.hasErrors()) {
+            return "edit_activity";
+        }
 
         try {
 

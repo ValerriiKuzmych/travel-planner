@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.*;
 import java.security.Principal;
 import java.util.List;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/activities")
 public class ActivityController {
@@ -27,19 +29,15 @@ public class ActivityController {
 
 
     @PostMapping
-    public ResponseEntity<ActivityForm> create(@RequestBody ActivityForm form,
-                                               Principal principal) {
+    public ResponseEntity<ActivityForm> create(@Valid @RequestBody ActivityForm form, Principal principal) {
 
         Activity created = activityService.createActivity(form, principal.getName());
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(activityMapper.fromEntityToForm(created));
+        return ResponseEntity.status(HttpStatus.CREATED).body(activityMapper.fromEntityToForm(created));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ActivityForm> getActivity(@PathVariable Long id,
-                                                    Principal principal) {
+    public ResponseEntity<ActivityForm> getActivity(@PathVariable Long id, Principal principal) {
 
         Activity activity = activityService.getActivityForUser(id, principal.getName());
 
@@ -48,24 +46,18 @@ public class ActivityController {
 
 
     @GetMapping("/trip/{tripId}")
-    public ResponseEntity<List<ActivityForm>> getByTrip(@PathVariable Long tripId,
-                                                        Principal principal) {
+    public ResponseEntity<List<ActivityForm>> getByTrip(@PathVariable Long tripId, Principal principal) {
 
-        List<Activity> activities =
-                activityService.getActivitiesByTripForUser(tripId, principal.getName());
+        List<Activity> activities = activityService.getActivitiesByTripForUser(tripId, principal.getName());
 
-        List<ActivityForm> dtos = activities.stream()
-                .map(activityMapper::fromEntityToForm)
-                .toList();
+        List<ActivityForm> dtos = activities.stream().map(activityMapper::fromEntityToForm).toList();
 
         return ResponseEntity.ok(dtos);
     }
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<ActivityForm> updateActivity(@PathVariable Long id,
-                                                       @RequestBody ActivityForm form,
-                                                       Principal principal) {
+    public ResponseEntity<ActivityForm> updateActivity(@PathVariable Long id, @Valid @RequestBody ActivityForm form, Principal principal) {
 
 
         Activity updated = activityService.updateActivity(id, form, principal.getName());
@@ -74,8 +66,7 @@ public class ActivityController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id,
-                                       Principal principal) {
+    public ResponseEntity<Void> delete(@PathVariable Long id, Principal principal) {
 
         activityService.deleteActivity(id, principal.getName());
 

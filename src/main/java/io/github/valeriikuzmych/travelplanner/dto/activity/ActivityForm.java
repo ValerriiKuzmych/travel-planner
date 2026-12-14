@@ -1,24 +1,33 @@
 package io.github.valeriikuzmych.travelplanner.dto.activity;
 
-import io.github.valeriikuzmych.travelplanner.entity.Activity;
-import org.antlr.v4.runtime.misc.NotNull;
-
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.Objects;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 public class ActivityForm {
 
     private Long id;
 
+    @NotNull(message = "Trip is required")
     private Long tripId;
 
+    @NotBlank(message = "Name is required")
+    @Size(max = 50, message = "Name must be at most 50 characters")
     private String name;
+
+    @Size(max = 120, message = "Note must be at most 120 characters")
     private String note;
 
+    @NotNull(message = "Date is required")
     private LocalDate date;
 
+    @NotNull(message = "Start time is required")
     private LocalTime startTime;
+
+    @NotNull(message = "End time is required")
     private LocalTime endTime;
 
 
