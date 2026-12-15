@@ -30,6 +30,10 @@
     </div>
 
 
+    <div th:if="${plan.weatherUnavailable}" class="alert alert-warning">
+        Weather forecast is temporarily unavailable.
+    </div>
+
     <div class="row g-3">
 
         <div class="col-sm-6 col-lg-4"

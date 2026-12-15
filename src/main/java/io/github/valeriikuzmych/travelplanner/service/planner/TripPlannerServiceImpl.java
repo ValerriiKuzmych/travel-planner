@@ -9,9 +9,12 @@ import io.github.valeriikuzmych.travelplanner.dto.weather.WeatherTimeResponse;
 import io.github.valeriikuzmych.travelplanner.entity.Activity;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
 import io.github.valeriikuzmych.travelplanner.exception.ResourceNotFoundException;
+import io.github.valeriikuzmych.travelplanner.exception.WeatherUnavailableException;
 import io.github.valeriikuzmych.travelplanner.repository.TripRepository;
 import io.github.valeriikuzmych.travelplanner.service.validator.OwnershipValidator;
 import io.github.valeriikuzmych.travelplanner.service.weather.WeatherService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.*;
@@ -19,6 +22,8 @@ import java.util.*;
 
 @Service
 public class TripPlannerServiceImpl implements TripPlannerService {
+
+    private static final Logger log = LoggerFactory.getLogger(TripPlannerServiceImpl.class);
 
     private final TripRepository tripRepository;
 
@@ -51,7 +56,14 @@ public class TripPlannerServiceImpl implements TripPlannerService {
         dto.setEndDate(trip.getEndDate());
         dto.setTripDates(generateTripDates(dto));
 
-        Map<String, Object> raw = weatherService.getWeather(trip.getCity());
+        Map<String, Object> raw;
+        try {
+            raw = weatherService.getWeather(trip.getCity());
+        } catch (WeatherUnavailableException ex) {
+            log.warn("Weather unavailable for trip {}: {}", trip.getId(), ex.getMessage());
+            dto.setWeatherUnavailable(true);
+            raw = Map.of();
+        }
 
         Map<LocalDate, WeatherDayResponse> convertedWeather = convertWeather(raw);
 

@@ -132,8 +132,12 @@ Configuration
 Required Environment Variables
 
 DB_USER=your_db_user  
-DB_PASSWORD=your_db_password  
-OPENWEATHER_API_KEY=your_api_key
+DB_PASSWORD=your_db_password
+
+Optional Environment Variables
+
+OPENWEATHER_API_KEY=your_api_key  
+Enables the weather forecast in trip plans. Without it the application works normally and plans are shown without weather.
 
 application.properties
 -

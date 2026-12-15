@@ -1,5 +1,6 @@
 package io.github.valeriikuzmych.travelplanner.service.weather;
 
+import io.github.valeriikuzmych.travelplanner.exception.WeatherUnavailableException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -8,6 +9,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.List;
@@ -70,5 +72,35 @@ class WeatherServiceImplTest {
         verify(restTemplate, times(1))
                 .getForEntity(contains("/forecast"), eq(Map.class));
     }
-}
 
+    @Test
+    void getWeather_networkError_throwsWeatherUnavailable() {
+
+        when(restTemplate.getForEntity(contains("/geo/1.0/direct"), eq(List.class)))
+                .thenThrow(new ResourceAccessException("Read timed out"));
+
+        assertThrows(WeatherUnavailableException.class,
+                () -> weatherService.getWeather("Rome"));
+    }
+
+    @Test
+    void getWeather_cityNotFound_throwsWeatherUnavailable() {
+
+        when(restTemplate.getForEntity(contains("/geo/1.0/direct"), eq(List.class)))
+                .thenReturn(ResponseEntity.ok(List.of()));
+
+        assertThrows(WeatherUnavailableException.class,
+                () -> weatherService.getWeather("Atlantis"));
+    }
+
+    @Test
+    void getWeather_noApiKey_doesNotCallApi() {
+
+        ReflectionTestUtils.setField(weatherService, "apiKey", "");
+
+        assertThrows(WeatherUnavailableException.class,
+                () -> weatherService.getWeather("Rome"));
+
+        verifyNoInteractions(restTemplate);
+    }
+}

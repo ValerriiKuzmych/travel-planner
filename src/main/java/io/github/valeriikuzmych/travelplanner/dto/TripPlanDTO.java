@@ -22,6 +22,8 @@ public class TripPlanDTO {
 
     private boolean weatherLimited;
 
+    private boolean weatherUnavailable;
+
     Map<LocalDate, WeatherDayResponse> weather = new HashMap<>();
 
     Map<LocalDate, List<ActivityDTO>> activities = new HashMap<>();
@@ -101,6 +103,14 @@ public class TripPlanDTO {
         return weather.keySet().stream()
                 .max(LocalDate::compareTo)
                 .orElse(null);
+    }
+
+    public boolean isWeatherUnavailable() {
+        return weatherUnavailable;
+    }
+
+    public void setWeatherUnavailable(boolean weatherUnavailable) {
+        this.weatherUnavailable = weatherUnavailable;
     }
 
 }
