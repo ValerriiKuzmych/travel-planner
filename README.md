@@ -1,6 +1,8 @@
 Travel Planner
 =
 
+[![CI](https://github.com/ValerriiKuzmych/travel-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/ValerriiKuzmych/travel-planner/actions/workflows/ci.yml)
+
 Full-stack travel planning application built with Spring Boot.
 Allows authenticated users to manage trips, plan daily activities, view weather forecast, and export a trip plan to PDF.
 
