@@ -4,11 +4,9 @@ package io.github.valeriikuzmych.travelplanner.service.trip;
 import io.github.valeriikuzmych.travelplanner.dto.trip.TripResponse;
 import io.github.valeriikuzmych.travelplanner.dto.trip.TripDetailsResponse;
 import io.github.valeriikuzmych.travelplanner.dto.trip.TripForm;
-import io.github.valeriikuzmych.travelplanner.dto.TripPlanDTO;
 import io.github.valeriikuzmych.travelplanner.entity.Trip;
 
 import java.util.List;
-
 
 public interface TripService {
 

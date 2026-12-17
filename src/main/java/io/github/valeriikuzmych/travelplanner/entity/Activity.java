@@ -1,13 +1,11 @@
 package io.github.valeriikuzmych.travelplanner.entity;
 
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.Objects;
 
 @Entity
 @Table(name = "activities")
@@ -110,7 +108,7 @@ public class Activity {
     public String toString() {
         return "Activity{" +
                 "id=" + id +
-                ", trip=" + trip +
+                ", tripId=" + (trip != null ? trip.getId() : null) +
                 ", name='" + name + '\'' +
                 ", note='" + note + '\'' +
                 ", date=" + date +

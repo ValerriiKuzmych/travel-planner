@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
-import java.util.Optional;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -52,22 +51,6 @@ public class UserServiceImpl implements UserService {
         }
 
         registerUser(request.getEmail(), request.getPassword());
-
-    }
-
-
-    @Override
-    public boolean authenticate(String email, String rawPassword) {
-
-        Optional<User> userOpt = userRepository.findByEmail(email);
-
-        if (userOpt.isEmpty()) {
-            return false;
-        }
-
-        User user = userOpt.get();
-
-        return passwordEncoder.matches(rawPassword, user.getPassword());
 
     }
 }
