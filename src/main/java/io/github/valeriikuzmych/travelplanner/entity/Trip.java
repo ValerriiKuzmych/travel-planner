@@ -1,15 +1,11 @@
 package io.github.valeriikuzmych.travelplanner.entity;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-
 
 @Entity
 @Table(name = "trips")

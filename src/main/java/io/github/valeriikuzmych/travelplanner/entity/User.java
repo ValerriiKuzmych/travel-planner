@@ -2,8 +2,6 @@ package io.github.valeriikuzmych.travelplanner.entity;
 
 import jakarta.persistence.*;
 
-import java.util.Objects;
-
 @Entity
 @Table(name = "users")
 public class User {
